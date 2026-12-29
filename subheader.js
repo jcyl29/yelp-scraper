@@ -20,6 +20,7 @@ const renderSubHeader = () => `<header class="subheader">
 const initSubHeader = (years) => {
   const yearSelect = document.querySelector("#year-select");
   const searchInput = document.querySelector("#business-search");
+  let searchDebounce;
 
   for (const year of [...years].sort((a, b) => b - a)) {
     yearSelect.appendChild(new Option(year, year));
@@ -29,9 +30,16 @@ const initSubHeader = (years) => {
     renderCheckinGrid(getFilteredData({ year: yearSelect.value, query: searchInput.value }));
   };
 
-  yearSelect.addEventListener("change", applyFilters);
-  searchInput.addEventListener("input", applyFilters);
+  yearSelect.addEventListener("change", () => {
+    clearTimeout(searchDebounce);
+    applyFilters();
+  });
+  searchInput.addEventListener("input", () => {
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(applyFilters, 250);
+  });
   document.querySelector(".reset-button").addEventListener("click", () => {
+    clearTimeout(searchDebounce);
     yearSelect.value = "";
     searchInput.value = "";
     applyFilters();
