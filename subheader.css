@@ -11,31 +11,44 @@
   max-width: 1400px;
   margin: 0 auto;
   padding: 0.75rem;
-}
-
-.filters-section {
-  display: flex;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto;
+  gap: 0.5rem 1rem;
   align-items: center;
 }
 
-.categories-container {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 0.75rem;
-  flex: 1;
+.search-label {
+  grid-column: 1 / -1;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.business-search {
+  min-width: 0;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  background: white;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.business-search:focus {
+  outline: none;
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
 }
 
 .year-filter {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding-left: 0.75rem;
-  border-left: 2px solid #e0e0e0;
 }
 
 .select-wrapper {
   position: relative;
+  min-width: 130px;
 }
 
 .select-wrapper::after {
@@ -59,12 +72,6 @@ select {
   color: #333;
   appearance: none;
   cursor: pointer;
-  transition: all 0.2s;
-}
-
-select:hover {
-  border-color: #ccc;
-  background: #f8f8f8;
 }
 
 select:focus {
@@ -81,7 +88,6 @@ select:focus {
   font-size: 0.9rem;
   color: #666;
   cursor: pointer;
-  transition: all 0.2s;
   white-space: nowrap;
 }
 
@@ -90,75 +96,24 @@ select:focus {
   border-color: #ccc;
 }
 
-/* Mobile Menu Button */
-.mobile-menu-btn {
-  display: none;
-  width: 100%;
-  padding: 0.75rem;
-  background: white;
-  border: 1px solid #e0e0e0;
-  border-radius: 6px;
-  font-size: 1rem;
-  text-align: left;
-  cursor: pointer;
-}
-
-.mobile-menu-btn::after {
-  content: "▼";
-  float: right;
-  transition: transform 0.3s ease;
-}
-
-.mobile-menu-btn.active::after {
-  transform: rotate(180deg);
-}
-
 .filter-label {
   font-size: 0.9rem;
   color: #666;
   white-space: nowrap;
 }
 
-/* Responsive Design */
-@media (max-width: 1200px) {
-  .categories-container {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .filters-section {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .year-filter {
-    border-left: none;
-    border-top: 2px solid #e0e0e0;
-    padding-left: 0;
-    padding-top: 0.75rem;
-    margin-top: 0.75rem;
-  }
-}
-
 @media (max-width: 768px) {
-  .mobile-menu-btn {
-    display: block;
-  }
-
-  .filters-section {
-    display: none;
-  }
-
-  .filters-section.active {
-    display: flex;
-    margin-top: 0.75rem;
-  }
-
-  .categories-container {
-    grid-template-columns: 1fr 1fr;
+  .filters-nav {
+    grid-template-columns: 1fr;
   }
 
   .year-filter {
-    flex-direction: column;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: auto minmax(100px, 1fr) auto;
+    gap: 0.5rem;
+  }
+
+  .reset-button {
+    padding: 0.6rem 0.7rem;
   }
 }

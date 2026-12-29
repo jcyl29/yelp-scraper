@@ -9,30 +9,22 @@ export function formatDate(dateString) {
 }
 
 export function getFilteredData(filter) {
-  const { year, categories: searchCategories } = filter;
+  const { year, query = "" } = filter;
   const unfilteredData = JSON.parse(localStorage.getItem("data"));
-  if (!year && !searchCategories) {
-    return unfilteredData;
-  }
+  const terms = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
 
-  if (year) {
-    return unfilteredData.filter((d) => {
-      const date = new Date(d.lastCheckInDate);
-      return date.getFullYear().toString() === year;
-    });
-  }
-
-  if (searchCategories) {
-    return unfilteredData.filter((d) => {
-      const { categories } = d;
-      for (let c of categories) {
-        if (searchCategories.includes(c)) {
-          return true;
-        }
-      }
-      return false;
-    });
-  }
+  return unfilteredData.filter((business) => {
+    const matchesYear = !year ||
+      new Date(business.lastCheckInDate).getFullYear().toString() === year;
+    const searchableText = [
+      business.name,
+      ...(business.categories || []),
+      business.addressLine1,
+      business.city,
+    ].filter(Boolean).join(" ").toLocaleLowerCase();
+    const matchesQuery = terms.every((term) => searchableText.includes(term));
+    return matchesYear && matchesQuery;
+  });
 }
 
 export function getGoogleMapsSearchUrl({ addressLine, city, zipCode }) {

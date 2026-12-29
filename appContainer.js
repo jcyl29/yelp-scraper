@@ -77,45 +77,11 @@ window.addEventListener("load", async (event) => {
     loadingOverlay.classList.add("hide");
 
     localStorage.setItem("data", JSON.stringify(data));
-    const subMenuData = data.reduce(
-      (acc, currVal) => {
-        currVal.categories.forEach((c) => {
-          acc.categories.add(c);
-        });
-
-        const date = new Date(currVal.lastCheckInDate);
-        acc.years.add(date.getFullYear());
-
-        acc.regionCodes.add(currVal.regionCode);
-        acc.cities.add(currVal.city);
-
-        if (currVal.reviewCount > acc.highestReview.reviewCount) {
-          acc.highestReview = { ...currVal };
-        }
-
-        if (currVal.rating > acc.highestRating.rating) {
-          acc.highestRating = { ...currVal };
-        }
-
-        if (currVal.rating && currVal.rating < acc.lowestRating.rating) {
-          acc.lowestRating = { ...currVal };
-        }
-
-        return acc;
-      },
-      {
-        categories: new Set(),
-        years: new Set(),
-        regionCodes: new Set(),
-        cities: new Set(),
-        highestReview: { reviewCount: 0 },
-        highestRating: { rating: 0 },
-        lowestRating: { rating: 5 },
-      },
+    const years = new Set(
+      data.map((business) => new Date(business.lastCheckInDate).getFullYear()),
     );
-    window.subMenuData = subMenuData;
     renderApp(data);
-    initSubHeader(subMenuData);
+    initSubHeader(years);
     return;
   }
 
